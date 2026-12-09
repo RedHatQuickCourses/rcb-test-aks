@@ -1,11 +1,13 @@
 name: rcb-test-aks
-title:  Logical Volume Management Basics
+title:  RHEL Lightspeed
 version: 1.0.0
 nav:
 - modules/ROOT/nav.adoc
 - modules/LABENV/nav.adoc
 
-- modules/introduction-to-lvm/nav.adoc
+- modules/introducing-rhel-lightspeed/nav.adoc
+
+- modules/using-the-command-line-assistant/nav.adoc
 
 - modules/hands-on-lab/nav.adoc
 

@@ -1,0 +1,12 @@
+#  Introducing RHEL Lightspeed
+
+= Introducing RHEL Lightspeed
+
+RHEL Lightspeed provides intelligent functionalities designed to simplify system management for both novice and experienced users. By integrating a command-line assistant, it allows you to interact with your RHEL environment using plain language instead of complex, manual commands.
+
+Key capabilities include:
+
+* **Accessible Interaction:** Execute tasks using natural language queries.
+* **Troubleshooting Support:** Assist in resolving system issues and navigating technical obstacles.
+* **Log Analysis:** Help decipher complex log entries.
+* **Guided Assistance:** Provide answers to RHEL-specific questions to streamline administrative workflows.

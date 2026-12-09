@@ -1,5 +1,5 @@
 site:
-  title:  Logical Volume Management Basics
+  title:  RHEL Lightspeed
   start_page: rcb-test-aks::index.adoc
 
 antora:

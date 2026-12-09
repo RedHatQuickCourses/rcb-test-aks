@@ -1,9 +1,9 @@
-=  Logical Volume Management Basics
+=  RHEL Lightspeed
 :navtitle: Home
 
 == Introduction
 
-Course Title:  Logical Volume Management Basics
+Course Title:  RHEL Lightspeed
 
 Description:
 Course description FIXME
@@ -13,7 +13,9 @@ Duration: FIXME hours
 == Topics covered in this course
 
 
-*  Introduction to LVM
+*  Introducing RHEL Lightspeed
+
+*  Using the Command-Line Assistant
 
 *  Hands-on Lab
 

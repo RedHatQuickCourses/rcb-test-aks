@@ -1,0 +1,12 @@
+#  Using the Command-Line Assistant
+
+== Using the Command-Line Assistant
+
+The RHEL Lightspeed command-line assistant is an AI-powered tool designed to streamline system administration tasks by interpreting natural language queries and providing relevant technical guidance.
+
+Key operational guidelines include:
+
+*   **Interaction:** Users submit queries directly through the command-line interface, which are then processed by an AI model to provide actionable technical responses.
+*   **Data Privacy:** The assistant is not intended to process personal, confidential, or sensitive business data. Users must ensure that input does not contain system-specific sensitive information.
+*   **Data Processing:** By using the tool, you acknowledge that input messages are sent to an LLM provider and may be utilized by Red Hat to improve AI features.
+*   **Usage Examples:** The tool is effective for tasks such as troubleshooting service failures or querying system file modifications (e.g., `c "how to troubleshoot sshd failing to start"`).

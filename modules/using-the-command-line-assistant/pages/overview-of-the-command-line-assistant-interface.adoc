@@ -1,0 +1,32 @@
+#  Overview of the command-line assistant interface
+
+= Overview of the command-line assistant interface
+
+The RHEL Lightspeed command-line assistant serves as an intelligent interface designed to bridge the gap between complex system administration tasks and natural language interaction. By integrating directly into your terminal environment, it acts as an AI-powered co-pilot that helps you manage, debug, and optimize your Red Hat Enterprise Linux (RHEL) systems.
+
+== How the interface processes data
+
+When you interact with the command-line assistant, your inputs are processed through a specific workflow designed for efficiency and security:
+
+1.  **Input Submission:** You enter a command or a natural language query into the interface.
+2.  **Context Assembly:** The assistant packages your query alongside relevant system knowledge and any provided instructions.
+3.  **AI Inference:** This package is transmitted to the configured Large Language Model (LLM) provider for analysis and inference.
+4.  **Response Generation:** The assistant returns a tailored response based on the AI's processing of your request.
+
+[IMPORTANT]
+====
+*   **Data Privacy:** The command-line assistant is not intended to process personal information. You agree to exclude any personal or sensitive data from your inputs.
+*   **Data Usage:** By using this feature, you acknowledge that Red Hat may utilize the messages exchanged with the LLM provider to improve service and functionality.
+*   **Security Best Practices:** Do not enter information into the interface that you are not comfortable sharing with your configured LLM provider.
+====
+
+== Key Interface Capabilities
+
+The command-line assistant interface is designed to handle a variety of administrative workflows, including:
+
+*   **System Troubleshooting:** You can use the interface to diagnose service failures, such as `sshd` startup issues, or to investigate and resolve SELinux denials.
+*   **Terminal Activity Capture:** The interface supports capturing your terminal activity, allowing the AI to understand the context of your recent actions to provide more accurate troubleshooting steps.
+*   **Output Redirection:** You can redirect the output of standard RHEL commands directly into the assistant for analysis, enabling the AI to explain error codes, logs, or complex status outputs.
+*   **Feedback Loops:** The interface allows you to submit feedback regarding the responses you receive. This ensures that the system continues to align with your expectations and technical requirements.
+
+By leveraging these capabilities, the command-line assistant streamlines daily operational tasks, allowing administrators to spend less time parsing documentation and more time resolving infrastructure challenges.

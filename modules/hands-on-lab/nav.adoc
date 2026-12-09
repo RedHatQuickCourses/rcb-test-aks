@@ -1,2 +1,4 @@
 * xref:hands-on-lab.adoc[]
 ** xref:configuring-pvs-vgs-and-lvs-on-virtual-disks.adoc[]
+* xref:hands-on-lab.adoc[]
+** xref:installing-the-command-line-assistant.adoc[]

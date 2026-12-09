@@ -6,4 +6,12 @@ The hands-on lab provides practical experience in implementing storage virtualiz
 
 * **Physical Volumes (PVs):** Initializing physical storage devices or partitions to be used by LVM.
 * **Volume Groups (VGs):** Creating storage pools by grouping one or more Physical Volumes.
-* **Logical Volumes (LVs):** Carving out flexible, resizable storage slices from Volume Groups for file system usage.
+* **Logical Volumes (LVs):** Carving out flexible, resizable storage slices from Volume Groups for file system usage.#  Hands-on Lab
+
+== Hands-on Lab
+
+The hands-on lab provides practical experience in integrating AI-driven assistance into your RHEL environment. Key activities include:
+
+* **Installation:** Configuring the command-line assistant on your local RHEL system.
+* **Practical Application:** Using natural language prompts to interact with the assistant for real-world system management.
+* **Scenario Testing:** Executing troubleshooting tasks to resolve common RHEL issues using the integrated AI tool.
