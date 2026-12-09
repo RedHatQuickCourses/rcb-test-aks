@@ -1,11 +1,11 @@
 {
-  "totalSeconds": 4009,
-  "pageCount": 15,
+  "totalSeconds": 295,
+  "pageCount": 7,
   "pages": [
     {
       "module": "ROOT",
       "page": "index.adoc",
-      "seconds": 26
+      "seconds": 22
     },
     {
       "module": "LABENV",
@@ -13,64 +13,24 @@
       "seconds": 4
     },
     {
-      "module": "chapter1",
-      "page": "index.adoc",
-      "seconds": 9
+      "module": "introduction-to-lvm",
+      "page": "introduction-to-lvm.adoc",
+      "seconds": 29
     },
     {
-      "module": "chapter1",
-      "page": "section1.adoc",
-      "seconds": 3009
+      "module": "introduction-to-lvm",
+      "page": "understanding-storage-virtualization.adoc",
+      "seconds": 136
     },
     {
-      "module": "chapter1",
-      "page": "section2.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter1",
-      "page": "section3.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter1",
-      "page": "tabs-demo.adoc",
+      "module": "hands-on-lab",
+      "page": "hands-on-lab.adoc",
       "seconds": 20
     },
     {
-      "module": "chapter1",
-      "page": "collapsible-demo.adoc",
-      "seconds": 36
-    },
-    {
-      "module": "chapter1",
-      "page": "images.adoc",
-      "seconds": 841
-    },
-    {
-      "module": "chapter2",
-      "page": "index.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter2",
-      "page": "section1.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter3",
-      "page": "index.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter3",
-      "page": "section1.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter3",
-      "page": "section2.adoc",
-      "seconds": 9
+      "module": "hands-on-lab",
+      "page": "configuring-pvs-vgs-and-lvs-on-virtual-disks.adoc",
+      "seconds": 83
     },
     {
       "module": "appendix",

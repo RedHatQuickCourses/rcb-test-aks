@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Understanding storage virtualization :: Logical Volume Management Basics</title>
+    <link rel="prev" href="introduction-to-lvm.html">
+    <link rel="next" href="../hands-on-lab/hands-on-lab.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">Logical Volume Management Basics</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rcb-test-aks" data-version="1.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Logical Volume Management Basics</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="introduction-to-lvm.html">Introduction to LVM</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="understanding-storage-virtualization.html">Understanding storage virtualization</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/configuring-pvs-vgs-and-lvs-on-virtual-disks.html">Configuring PVs, VGs, and LVs on virtual disks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Logical Volume Management Basics</span>
+    <span class="version">1.0.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">Logical Volume Management Basics</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1.0.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Logical Volume Management Basics</a></li>
+    <li><a href="introduction-to-lvm.html">Introduction to LVM</a></li>
+    <li><a href="understanding-storage-virtualization.html">Understanding storage virtualization</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Understanding storage virtualization</h1>
+<h1 id="_understanding_storage_virtualization" class="sect0"><a class="anchor" href="#_understanding_storage_virtualization"></a>Understanding Storage Virtualization</h1>
+<div class="paragraph">
+<p>Storage virtualization is the process of decoupling the logical storage representation from the underlying physical storage hardware. By inserting an abstraction layer between the operating system and the physical disks, administrators can manage storage resources more flexibly, efficiently, and with minimal downtime.</p>
+</div>
+<div class="paragraph">
+<p>In the context of Linux systems, this abstraction is managed through <strong>Logical Volume Management (LVM)</strong>.</p>
+</div>
+<div class="sect1">
+<h2 id="_why_storage_virtualization"><a class="anchor" href="#_why_storage_virtualization"></a>Why Storage Virtualization?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Traditionally, when a hard disk was partitioned and formatted, its size was fixed. If a filesystem ran out of space, resizing it required complex tasks such as backing up data, re-partitioning the drive, and potentially moving data to a larger physical disk.</p>
+</div>
+<div class="paragraph">
+<p>Storage virtualization solves these limitations by introducing three key layers:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Physical Layer:</strong> Represents the raw storage devices (e.g., <code>/dev/sda</code>, <code>/dev/sdb</code>).</p>
+</li>
+<li>
+<p><strong>Abstraction Layer:</strong> Pools physical storage into a collective resource, allowing it to be resized or moved without altering the physical hardware configuration.</p>
+</li>
+<li>
+<p><strong>Logical Layer:</strong> Presents virtual partitions (Logical Volumes) to the operating system, which appear as standard block devices but possess dynamic characteristics.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_core_components_of_lvm"><a class="anchor" href="#_core_components_of_lvm"></a>Core Components of LVM</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>To implement storage virtualization, LVM utilizes three primary building blocks:</p>
+</div>
+<div class="sect2">
+<h3 id="_1_physical_volumes_pvs"><a class="anchor" href="#_1_physical_volumes_pvs"></a>1. Physical Volumes (PVs)</h3>
+<div class="paragraph">
+<p>Physical Volumes are the physical disk partitions or entire disks that have been initialized for use with LVM. When you initialize a disk as a PV, LVM writes a header onto the device, marking it as part of an LVM pool.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_volume_groups_vgs"><a class="anchor" href="#_2_volume_groups_vgs"></a>2. Volume Groups (VGs)</h3>
+<div class="paragraph">
+<p>A Volume Group is the "storage pool." You combine one or more Physical Volumes into a single Volume Group. The VG acts as a container for the physical storage, effectively "virtualizing" the space provided by the underlying disks into a unified storage space.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_3_logical_volumes_lvs"><a class="anchor" href="#_3_logical_volumes_lvs"></a>3. Logical Volumes (LVs)</h3>
+<div class="paragraph">
+<p>Logical Volumes are the functional equivalent of partitions in a non-LVM environment. They are carved out of the Volume Group. Because LVs are created from a pool of space rather than tied to specific cylinders on a single physical disk, they offer several advantages:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Dynamic Resizing:</strong> You can grow or shrink a filesystem on the fly.</p>
+</li>
+<li>
+<p><strong>Spanning:</strong> A single Logical Volume can span across multiple physical disks.</p>
+</li>
+<li>
+<p><strong>Snapshots:</strong> You can create point-in-time images of the data for backups without unmounting the filesystem.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_workflow_of_abstraction"><a class="anchor" href="#_the_workflow_of_abstraction"></a>The Workflow of Abstraction</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The transition from physical hardware to usable storage follows this path:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Initialize:</strong> Raw physical disks are labeled as <strong>PVs</strong>.</p>
+</li>
+<li>
+<p><strong>Pool:</strong> PVs are aggregated into a <strong>VG</strong>.</p>
+</li>
+<li>
+<p><strong>Allocate:</strong> Space is carved out of the <strong>VG</strong> to create <strong>LVs</strong>.</p>
+</li>
+<li>
+<p><strong>Format/Mount:</strong> The <strong>LV</strong> is formatted with a filesystem (e.g., ext4, xfs) and mounted to the directory tree.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>By using this approach, administrators no longer need to worry about the physical constraints of an individual hard drive. If a volume needs more space, you simply add a new Physical Volume to the existing Volume Group and extend the Logical Volume, all while the system remains online.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="introduction-to-lvm.html">Introduction to LVM</a></span>
+  <span class="next"><a href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>
