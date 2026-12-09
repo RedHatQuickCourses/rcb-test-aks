@@ -1,11 +1,11 @@
 {
-  "totalSeconds": 295,
-  "pageCount": 7,
+  "totalSeconds": 509,
+  "pageCount": 11,
   "pages": [
     {
       "module": "ROOT",
       "page": "index.adoc",
-      "seconds": 22
+      "seconds": 23
     },
     {
       "module": "LABENV",
@@ -13,24 +13,44 @@
       "seconds": 4
     },
     {
-      "module": "introduction-to-lvm",
-      "page": "introduction-to-lvm.adoc",
-      "seconds": 29
+      "module": "introducing-rhel-lightspeed",
+      "page": "introducing-rhel-lightspeed.adoc",
+      "seconds": 24
     },
     {
-      "module": "introduction-to-lvm",
-      "page": "understanding-storage-virtualization.adoc",
-      "seconds": 136
+      "module": "introducing-rhel-lightspeed",
+      "page": "overview-of-rhel-lightspeed-intelligent-functionalities.adoc",
+      "seconds": 110
+    },
+    {
+      "module": "using-the-command-line-assistant",
+      "page": "using-the-command-line-assistant.adoc",
+      "seconds": 41
+    },
+    {
+      "module": "using-the-command-line-assistant",
+      "page": "overview-of-the-command-line-assistant-interface.adoc",
+      "seconds": 101
     },
     {
       "module": "hands-on-lab",
       "page": "hands-on-lab.adoc",
-      "seconds": 20
+      "seconds": 37
     },
     {
       "module": "hands-on-lab",
       "page": "configuring-pvs-vgs-and-lvs-on-virtual-disks.adoc",
       "seconds": 83
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "hands-on-lab.adoc",
+      "seconds": 37
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "installing-the-command-line-assistant.adoc",
+      "seconds": 48
     },
     {
       "module": "appendix",

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Overview of the command-line assistant interface :: RHEL Lightspeed</title>
+    <link rel="prev" href="using-the-command-line-assistant.html">
+    <link rel="next" href="../hands-on-lab/hands-on-lab.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">RHEL Lightspeed</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rcb-test-aks" data-version="1.0.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">RHEL Lightspeed</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../introducing-rhel-lightspeed/introducing-rhel-lightspeed.html">Introducing RHEL Lightspeed</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../introducing-rhel-lightspeed/overview-of-rhel-lightspeed-intelligent-functionalities.html">Overview of RHEL Lightspeed intelligent functionalities</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="using-the-command-line-assistant.html">Using the Command-Line Assistant</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="overview-of-the-command-line-assistant-interface.html">Overview of the command-line assistant interface</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/configuring-pvs-vgs-and-lvs-on-virtual-disks.html">Configuring PVs, VGs, and LVs on virtual disks</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/installing-the-command-line-assistant.html">Installing the command-line assistant</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">RHEL Lightspeed</span>
+    <span class="version">1.0.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">RHEL Lightspeed</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1.0.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">RHEL Lightspeed</a></li>
+    <li><a href="using-the-command-line-assistant.html">Using the Command-Line Assistant</a></li>
+    <li><a href="overview-of-the-command-line-assistant-interface.html">Overview of the command-line assistant interface</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Overview of the command-line assistant interface</h1>
+<h1 id="_overview_of_the_command_line_assistant_interface" class="sect0"><a class="anchor" href="#_overview_of_the_command_line_assistant_interface"></a>Overview of the command-line assistant interface</h1>
+<div class="paragraph">
+<p>The RHEL Lightspeed command-line assistant serves as an intelligent interface designed to bridge the gap between complex system administration tasks and natural language interaction. By integrating directly into your terminal environment, it acts as an AI-powered co-pilot that helps you manage, debug, and optimize your Red Hat Enterprise Linux (RHEL) systems.</p>
+</div>
+<div class="sect1">
+<h2 id="_how_the_interface_processes_data"><a class="anchor" href="#_how_the_interface_processes_data"></a>How the interface processes data</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When you interact with the command-line assistant, your inputs are processed through a specific workflow designed for efficiency and security:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Input Submission:</strong> You enter a command or a natural language query into the interface.</p>
+</li>
+<li>
+<p><strong>Context Assembly:</strong> The assistant packages your query alongside relevant system knowledge and any provided instructions.</p>
+</li>
+<li>
+<p><strong>AI Inference:</strong> This package is transmitted to the configured Large Language Model (LLM) provider for analysis and inference.</p>
+</li>
+<li>
+<p><strong>Response Generation:</strong> The assistant returns a tailored response based on the AI&#8217;s processing of your request.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Data Privacy:</strong> The command-line assistant is not intended to process personal information. You agree to exclude any personal or sensitive data from your inputs.</p>
+</li>
+<li>
+<p><strong>Data Usage:</strong> By using this feature, you acknowledge that Red Hat may utilize the messages exchanged with the LLM provider to improve service and functionality.</p>
+</li>
+<li>
+<p><strong>Security Best Practices:</strong> Do not enter information into the interface that you are not comfortable sharing with your configured LLM provider.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_interface_capabilities"><a class="anchor" href="#_key_interface_capabilities"></a>Key Interface Capabilities</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The command-line assistant interface is designed to handle a variety of administrative workflows, including:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>System Troubleshooting:</strong> You can use the interface to diagnose service failures, such as <code>sshd</code> startup issues, or to investigate and resolve SELinux denials.</p>
+</li>
+<li>
+<p><strong>Terminal Activity Capture:</strong> The interface supports capturing your terminal activity, allowing the AI to understand the context of your recent actions to provide more accurate troubleshooting steps.</p>
+</li>
+<li>
+<p><strong>Output Redirection:</strong> You can redirect the output of standard RHEL commands directly into the assistant for analysis, enabling the AI to explain error codes, logs, or complex status outputs.</p>
+</li>
+<li>
+<p><strong>Feedback Loops:</strong> The interface allows you to submit feedback regarding the responses you receive. This ensures that the system continues to align with your expectations and technical requirements.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>By leveraging these capabilities, the command-line assistant streamlines daily operational tasks, allowing administrators to spend less time parsing documentation and more time resolving infrastructure challenges.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="using-the-command-line-assistant.html">Using the Command-Line Assistant</a></span>
+  <span class="next"><a href="../hands-on-lab/hands-on-lab.html">Hands-on Lab</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>
