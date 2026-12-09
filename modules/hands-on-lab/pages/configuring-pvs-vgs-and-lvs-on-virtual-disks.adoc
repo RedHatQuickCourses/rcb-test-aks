@@ -1,0 +1,81 @@
+#  Configuring PVs, VGs, and LVs on virtual disks
+
+= Configuring PVs, VGs, and LVs on Virtual Disks
+
+In this lab, we will transition from raw storage devices to a flexible Logical Volume Management (LVM) architecture. By abstracting physical disks into a managed pool, you gain the ability to resize partitions on the fly and manage storage across multiple physical drives.
+
+== Prerequisites
+* Access to a Linux environment with `lvm2` installed.
+* Two unpartitioned virtual disks (e.g., `/dev/sdb` and `/dev/sdc`).
+* Root or `sudo` privileges.
+
+== Step 1: Initialize Physical Volumes (PVs)
+A Physical Volume (PV) is the raw storage foundation. We must mark our virtual disks as LVM-ready.
+
+[source,bash]
+----
+# Initialize the virtual disks
+sudo pvcreate /dev/sdb /dev/sdc
+
+# Verify the creation
+sudo pvs
+----
+
+== Step 2: Create a Volume Group (VG)
+The Volume Group acts as a "storage pool" that aggregates the space from one or more PVs. We will group our two PVs into a single VG named `vg_data`.
+
+[source,bash]
+----
+# Create the VG using sdb and sdc
+sudo vgcreate vg_data /dev/sdb /dev/sdc
+
+# Verify the VG status
+sudo vgs
+----
+*Observation:* You will notice the `VSize` reflects the combined capacity of both physical disks.
+
+== Step 3: Create Logical Volumes (LVs)
+Logical Volumes are the "virtual partitions" created from the VG. Unlike traditional partitions, these can be resized without requiring contiguous disk space.
+
+[source,bash]
+----
+# Create a 5GB Logical Volume named lv_app
+sudo lvcreate -n lv_app -L 5G vg_data
+
+# Create a second LV using 50% of the remaining pool
+sudo lvcreate -n lv_backup -l 50%FREE vg_data
+
+# Verify the LVs
+sudo lvs
+----
+
+== Step 4: Formatting and Mounting
+Before the LVs can store data, they must be formatted with a filesystem and mounted to the directory tree.
+
+[source,bash]
+----
+# Create an ext4 filesystem on the logical volumes
+sudo mkfs.ext4 /dev/vg_data/lv_app
+sudo mkfs.ext4 /dev/vg_data/lv_backup
+
+# Create mount points
+sudo mkdir -p /mnt/app_data /mnt/backups
+
+# Mount the volumes
+sudo mount /dev/vg_data/lv_app /mnt/app_data
+sudo mount /dev/vg_data/lv_backup /mnt/backups
+----
+
+== Troubleshooting Tips
+* **Command not found:** Ensure the `lvm2` package is installed (`sudo apt install lvm2` or `sudo yum install lvm2`).
+* **Device busy:** If `pvremove` fails, ensure you have unmounted all LVs associated with the VG, and that you have run `vgremove` first.
+* **Insufficient Space:** Use `vgs` to check the `VFree` column. If your request exceeds available space, consider expanding the VG by adding another PV (`vgextend`).
+
+== Summary Table
+[cols="1,3", options="header"]
+|===
+| Component | Function
+| PV | Marks disks for LVM use.
+| VG | Pools PVs into a single storage resource.
+| LV | Virtual partitions created from the VG, used for filesystems.
+|===

@@ -1,0 +1,11 @@
+#  Introduction to LVM
+
+= Introduction to LVM
+
+Logical Volume Management (LVM) provides a framework for storage virtualization, decoupling the file system from physical hardware. By introducing an abstraction layer, LVM allows for flexible disk space management that is not restricted by physical disk boundaries.
+
+Key concepts include:
+
+* **Physical Volumes (PVs):** Raw storage devices, such as partitions or entire disks, initialized for LVM use.
+* **Volume Groups (VGs):** Storage pools created by combining one or more Physical Volumes.
+* **Logical Volumes (LVs):** Virtual partitions carved out of a Volume Group, which function like standard partitions and can be resized or migrated dynamically.

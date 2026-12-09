@@ -1,22 +1,23 @@
-= An Example Quick Course
+=  Logical Volume Management Basics
 :navtitle: Home
 
 == Introduction
 
-Course Title: Course title FIXME
+Course Title:  Logical Volume Management Basics
 
 Description:
 Course description FIXME
 
-Duration: pass:[<span class="course-total-duration" aria-live="polite">…</span>]
+Duration: FIXME hours
 
-== Objectives
+== Topics covered in this course
 
-On completing this course, you should be able to:
 
-* Observable, measurable objective...
-* Observable, measurable objective...
-* Observable, measurable objective...
+*  Introduction to LVM
+
+*  Hands-on Lab
+
+
 
 == Prerequisites
 

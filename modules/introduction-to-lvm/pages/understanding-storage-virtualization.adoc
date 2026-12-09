@@ -1,0 +1,45 @@
+#  Understanding storage virtualization
+
+= Understanding Storage Virtualization
+
+Storage virtualization is the process of decoupling the logical storage representation from the underlying physical storage hardware. By inserting an abstraction layer between the operating system and the physical disks, administrators can manage storage resources more flexibly, efficiently, and with minimal downtime.
+
+In the context of Linux systems, this abstraction is managed through **Logical Volume Management (LVM)**.
+
+== Why Storage Virtualization?
+
+Traditionally, when a hard disk was partitioned and formatted, its size was fixed. If a filesystem ran out of space, resizing it required complex tasks such as backing up data, re-partitioning the drive, and potentially moving data to a larger physical disk.
+
+Storage virtualization solves these limitations by introducing three key layers:
+
+*   **Physical Layer:** Represents the raw storage devices (e.g., `/dev/sda`, `/dev/sdb`).
+*   **Abstraction Layer:** Pools physical storage into a collective resource, allowing it to be resized or moved without altering the physical hardware configuration.
+*   **Logical Layer:** Presents virtual partitions (Logical Volumes) to the operating system, which appear as standard block devices but possess dynamic characteristics.
+
+== Core Components of LVM
+
+To implement storage virtualization, LVM utilizes three primary building blocks:
+
+=== 1. Physical Volumes (PVs)
+Physical Volumes are the physical disk partitions or entire disks that have been initialized for use with LVM. When you initialize a disk as a PV, LVM writes a header onto the device, marking it as part of an LVM pool.
+
+=== 2. Volume Groups (VGs)
+A Volume Group is the "storage pool." You combine one or more Physical Volumes into a single Volume Group. The VG acts as a container for the physical storage, effectively "virtualizing" the space provided by the underlying disks into a unified storage space.
+
+=== 3. Logical Volumes (LVs)
+Logical Volumes are the functional equivalent of partitions in a non-LVM environment. They are carved out of the Volume Group. Because LVs are created from a pool of space rather than tied to specific cylinders on a single physical disk, they offer several advantages:
+
+*   **Dynamic Resizing:** You can grow or shrink a filesystem on the fly.
+*   **Spanning:** A single Logical Volume can span across multiple physical disks.
+*   **Snapshots:** You can create point-in-time images of the data for backups without unmounting the filesystem.
+
+== The Workflow of Abstraction
+
+The transition from physical hardware to usable storage follows this path:
+
+1.  **Initialize:** Raw physical disks are labeled as **PVs**.
+2.  **Pool:** PVs are aggregated into a **VG**.
+3.  **Allocate:** Space is carved out of the **VG** to create **LVs**.
+4.  **Format/Mount:** The **LV** is formatted with a filesystem (e.g., ext4, xfs) and mounted to the directory tree.
+
+By using this approach, administrators no longer need to worry about the physical constraints of an individual hard drive. If a volume needs more space, you simply add a new Physical Volume to the existing Volume Group and extend the Logical Volume, all while the system remains online.

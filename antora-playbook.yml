@@ -1,6 +1,6 @@
 site:
-  title: FIXME Course Title
-  start_page: REPLACEREPONAME::index.adoc
+  title:  Logical Volume Management Basics
+  start_page: rcb-test-aks::index.adoc
 
 antora:
   extensions:

@@ -1,0 +1,9 @@
+#  Hands-on Lab
+
+= Hands-on Lab
+
+The hands-on lab provides practical experience in implementing storage virtualization by configuring the fundamental components of Logical Volume Management (LVM):
+
+* **Physical Volumes (PVs):** Initializing physical storage devices or partitions to be used by LVM.
+* **Volume Groups (VGs):** Creating storage pools by grouping one or more Physical Volumes.
+* **Logical Volumes (LVs):** Carving out flexible, resizable storage slices from Volume Groups for file system usage.
